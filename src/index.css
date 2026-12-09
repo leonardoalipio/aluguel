@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Tokens do design system "Storytelling" (.claude/skills/design-system).
+   Os tons "-strong" existem por acessibilidade: success/warning/primary puros não dão 4.5:1 em texto pequeno sobre branco,
+   então texto e fundos com texto branco usam o "-strong"; os puros ficam para barras, anéis e texto grande. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Abril Fatface", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary: #3B82F6;
+  --color-primary-strong: #1D4ED8;
+  --color-secondary: #8B5CF6;
+  --color-secondary-strong: #6D28D9;
+  --color-success: #16A34A;
+  --color-success-strong: #15803D;
+  --color-warning: #D97706;
+  --color-warning-strong: #B45309;
+  --color-danger: #DC2626;
+  --color-surface: #FFFFFF;
+  --color-ink: #111827;
+  /* "caneta" = tinta de caneta azul do recibo de aluguel: fundo da coluna que conta a história. "nevoa" = fundo do calendário. */
+  --color-caneta: #1E3A8A;
+  --color-nevoa: #EEF2FA;
+
+  --animate-entrar: entrar 220ms ease-out;
+  @keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+}
+
+:focus-visible { outline: 2px solid var(--color-primary-strong); outline-offset: 2px; }
+button:not(:disabled) { cursor: pointer; }
