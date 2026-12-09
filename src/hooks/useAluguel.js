@@ -7,7 +7,7 @@ export const HOJE = iso(d0.getFullYear(), d0.getMonth() + 1, d0.getDate());
 
 async function api(metodo, url, corpo) {
   const r = await fetch(url, { method: metodo, headers: { 'Content-Type': 'application/json' }, body: corpo && JSON.stringify(corpo) });
-  const j = await r.json();
+  const j = await r.json().catch(() => ({}));
   if (!r.ok) { alert(j.erro || 'Erro'); throw new Error(j.erro); }
   return j;
 }

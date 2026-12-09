@@ -5,6 +5,7 @@ export const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5
 export const somaDias = (a, n) => new Date(Date.parse(a) + n * 864e5).toISOString().slice(0, 10);
 export const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const br = d => d.split('-').reverse().join('/');
+export const ROTULO = { pago: 'Pago', parcial: 'Parcial', atrasado: 'Em aberto', futuro: 'A vencer' };
 export const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
 export function cfgMes(dados, ref) {
@@ -83,7 +84,6 @@ export function relatorio(cobs, ano, hoje) {
 export function desenharCards(cv, cobs, ano, hoje) {
   const COLS = 4, W = 320, GAP = 16, PAD = 16, LH = 20, ROT = 118, ESC = 2, TOPO = 56;
   const COR = { pago: '#15803D', parcial: '#B45309', atrasado: '#DC2626', futuro: '#6B7280', ruim: '#DC2626', bom: '#15803D', '': '#111827' };
-  const ROTULO = { pago: 'Pago', parcial: 'Parcial', atrasado: 'Em aberto', futuro: 'A vencer' };
   const FONTE = 'Inter, system-ui, sans-serif';
   const ctx = cv.getContext('2d');
   const meses = cobs.filter(c => c.ref.startsWith(ano + '-'));

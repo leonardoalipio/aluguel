@@ -26,6 +26,8 @@ function pagamento(b) {
   const { data, valor, ref } = b, obs = String(b.obs ?? '').slice(0, 500);
   if (typeof data !== 'string' || !DATA.test(data)) throw new ErroEntrada('data inválida');
   if (typeof ref !== 'string' || !REF.test(ref)) throw new ErroEntrada('mês de referência inválido');
+  // mês antes do início não tem cobrança: o pagamento sumiria dos cards mas contaria no saldo total
+  if (ref < db.prepare("select valor from config where chave = 'inicio'").get().valor) throw new ErroEntrada('mês antes do início do controle');
   if (!numero(valor) || valor <= 0) throw new ErroEntrada('valor deve ser > 0');
   return [data, valor, obs, ref];
 }

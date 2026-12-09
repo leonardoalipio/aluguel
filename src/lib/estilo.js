@@ -1,7 +1,7 @@
 // Classes compartilhadas e o significado das cores de status.
 export const cx = (...c) => c.filter(Boolean).join(' ');
 
-export const ROTULO = { pago: 'Pago', parcial: 'Parcial', atrasado: 'Em aberto', futuro: 'A vencer' };
+export { ROTULO } from './regras.js';
 export const FUNDO = { pago: 'bg-success-strong', parcial: 'bg-warning-strong', atrasado: 'bg-danger', futuro: 'bg-gray-500' };
 export const TEXTO = { pago: 'text-success-strong', parcial: 'text-warning-strong', atrasado: 'text-danger', futuro: 'text-gray-600' };
 
